@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Environment variables (never commit secrets)
+.env
+.env.*
+!.env.example
+
+# Build outputs
+dist/
+build/
+*.tsbuildinfo
+
+# Local SQLite databases & logs
+data/
+apps/**/data/
+*.db
+*.db-shm
+*.db-wal
+*.log
+
+# OS / IDE
+.DS_Store
+Thumbs.db
