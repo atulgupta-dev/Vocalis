@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: vocalis-ai
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 24
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3001
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL_CHAT
+        value: gemini-3.1-flash-lite
+      - key: GEMINI_MODEL_CHAT_FALLBACK
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_MODEL_TRANSCRIBE
+        value: gemini-3.5-transcribe
+      - key: GEMINI_MODEL_LIVE_TRANSCRIBE
+        value: gemini-3.5-transcribe-live
+      - key: GEMINI_MODEL_EMBEDDING
+        value: gemini-embedding-001
