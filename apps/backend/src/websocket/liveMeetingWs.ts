@@ -5,8 +5,10 @@ import {
   LiveServerMessage,
 } from '@meeting-assistant/shared-types';
 import { sessionService } from '../services/session';
-import { ISpeechStreamingSession } from '../services/azure/speechStreamingService';
-import { geminiSpeechStreamingService } from '../services/gemini';
+import {
+  azureSpeechStreamingService,
+  ISpeechStreamingSession,
+} from '../services/azure/speechStreamingService';
 import { logger } from '../utils/logger';
 
 interface ActiveClientState {
@@ -151,11 +153,11 @@ export function setupLiveMeetingWebSocket(server: HttpServer): WebSocketServer {
 
           const sessionId = session.id;
 
-          // Start Gemini Live streaming transcription session
+          // Start Azure AI Speech continuous streaming session with requested language (e.g. 'hi-IN' or 'en-US')
           const language = parsed.language || 'en-US';
           let speechSession: ISpeechStreamingSession | null = null;
           try {
-            speechSession = await geminiSpeechStreamingService.startSession({
+            speechSession = await azureSpeechStreamingService.startSession({
               onInterim: (interimText: string) => {
                 sendMessage({
                   type: 'interim_transcript',

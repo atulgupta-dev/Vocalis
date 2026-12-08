@@ -321,3 +321,25 @@ docker compose up --build
 ```
 - Backend will be accessible at: `http://localhost:3001`
 - Frontend will be accessible at: `http://localhost:5173`
+
+---
+
+## Deployment
+
+### Option 1: Render (Free Tier via `render.yaml`)
+1. Connect your GitHub repository in [Render Dashboard](https://dashboard.render.com) → **New +** → **Blueprint** (or push to `main` for auto-deploy).
+2. Set the required secret environment variables in Render:
+   - `AZURE_OPENAI_ENDPOINT` (e.g., `https://vocalis-ai-5g-resource.openai.azure.com/`)
+   - `AZURE_OPENAI_API_KEY`
+   - `AZURE_SPEECH_KEY`
+   - `AZURE_SPEECH_REGION` (`uaenorth`)
+   - `AZURE_OPENAI_DEPLOYMENT_WHISPER` (`whisper`)
+   - `AZURE_OPENAI_DEPLOYMENT_CHAT` (`gpt-4.1-mini`)
+   - `AZURE_OPENAI_DEPLOYMENT_EMBEDDING` (`text-embedding-3-small`)
+3. Render builds with `npm install --include=dev && npm run build` and starts with `npm start` (Node 24, serving both the built frontend and Express/WebSocket backend).
+
+### Option 2: Azure App Service (`scripts/deploy-azure.ps1`)
+```powershell
+.\scripts\deploy-azure.ps1 -ConfirmDeployment
+```
+Provisions a Linux `B1` App Service Plan (`asp-vocalis-centralindia`) and Node 24 LTS Web App in `ai-meeting-rg`, wired to `vocalis-ai-5g-resource` (`uaenorth`).

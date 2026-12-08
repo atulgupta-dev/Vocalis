@@ -58,8 +58,8 @@ Write-Host "OpenAI Resource:       $openAiAccountName (Kind: $($openAiAccount.ki
 Write-Host "  Endpoint:            $($openAiAccount.properties.endpoint)" -ForegroundColor Gray
 Write-Host "  Model Deployments:   $(if ($openAiDeployments.Count -gt 0) { $openAiDeployments -join ', ' } else { 'None (0 deployed)' })" -ForegroundColor $(if ($openAiDeployments.Count -gt 0) { 'Green' } else { 'DarkYellow' })
 
-# Inspect multi-service AI resource: ai-meeting-assistant-5g-resource (eastus2)
-$aiServicesAccountName = "ai-meeting-assistant-5g-resource"
+# Inspect multi-service AI resource: vocalis-ai-5g-resource (uaenorth)
+$aiServicesAccountName = "vocalis-ai-5g-resource"
 $aiServicesAccount = az cognitiveservices account show -n $aiServicesAccountName -g $ResourceGroup -o json 2>$null | ConvertFrom-Json
 $aiServicesDeployments = @(az cognitiveservices account deployment list -n $aiServicesAccountName -g $ResourceGroup --query "[].name" -o tsv 2>$null)
 
@@ -67,15 +67,14 @@ Write-Host "AI Services Resource:  $aiServicesAccountName (Kind: $($aiServicesAc
 Write-Host "  Endpoint:            $($aiServicesAccount.properties.endpoint)" -ForegroundColor Gray
 Write-Host "  Model Deployments:   $(if ($aiServicesDeployments.Count -gt 0) { $aiServicesDeployments -join ', ' } else { 'None (0 deployed)' })" -ForegroundColor $(if ($aiServicesDeployments.Count -gt 0) { 'Green' } else { 'DarkYellow' })
 
-# Verified target: Explicitly use ai-meeting-assistant-5g-resource (eastus2)
-# (ai-meeting-assistant in eastus has 0 deployments and MUST NOT be used)
+# Verified target: Explicitly use vocalis-ai-5g-resource (uaenorth)
 $aiResourceName = $aiServicesAccountName
-$aiEndpoint = "https://ai-meeting-assistant-5g-resource.openai.azure.com/"
+$aiEndpoint = "https://vocalis-ai-5g-resource.openai.azure.com/"
 $deploymentList = $aiServicesDeployments
 
-# Speech Service is hosted in eastus2 on ai-meeting-assistant-5g-resource
+# Speech Service is hosted in uaenorth on vocalis-ai-5g-resource
 $speechResourceName = $aiServicesAccountName
-$speechRegion = "eastus2"
+$speechRegion = "uaenorth"
 
 # Extract OpenAI API Key securely from Azure CLI (or local .env fallback)
 $apiKey = ""

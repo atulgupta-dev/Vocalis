@@ -1,7 +1,7 @@
 import { Router, Request, Response } from 'express';
 import { HealthResponse } from '@meeting-assistant/shared-types';
 import { env } from '../config/env';
-import { geminiService, geminiSpeechStreamingService } from '../services/gemini';
+import { azureOpenAIService, azureSpeechService } from '../services/azure';
 
 const router = Router();
 
@@ -13,8 +13,8 @@ router.get('/health', (_req: Request, res: Response<HealthResponse>) => {
     environment: env.NODE_ENV,
     version: '0.1.0',
     services: {
-      azureOpenAI: geminiService.getStatus(),
-      azureSpeech: geminiSpeechStreamingService.getStatus(),
+      azureOpenAI: azureOpenAIService.getStatus(),
+      azureSpeech: azureSpeechService.getStatus(),
     },
   };
 
